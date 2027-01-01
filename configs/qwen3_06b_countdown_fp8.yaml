@@ -1,0 +1,68 @@
+# Qwen3-0.6B Async RLVR on Countdown (FP8 weights + FP8 KV cache stale sampler, 1 GPU)
+model:
+  source: Qwen/Qwen3-0.6B
+  weights_dir: ~/.cache/bodywash/weights
+dtypes:
+  sampler: float8_e4m3fn
+sampler:
+  shard:
+    tp: 1
+  staleness: 64
+  weight_noise_scale: 0.0
+  kv_quant_bits: fp8
+  vocab_logprobs: null
+rl:
+  num_prompts: 64
+  group_size: 8
+  seq_len: 512
+  reward_mode: group_centered
+  sc: false
+  length_weight_power: 0
+  inner_epochs: 1
+  is:
+    level: token
+    stat: ratio
+    low: 0.0
+    high: 2.0
+    outside: clamp
+    sign: both
+env:
+  id: countdown
+  args: null
+  prompt_format: chat
+opt:
+  optimizer: bodywash
+  lr: 3.5e-5
+  lr_adamw: 5.0e-6
+  beta_muon: 0.9
+  adam_b1: 0.9
+  adam_b2: 0.999
+  weight_decay: 1.0e-4
+  polar_steps: 5
+  kappa: 0.5
+  kappa_1d: null
+  conflict_mode: keep_one
+  post_polar_damping: true
+  dual_momentum_bf16: false
+  dual_sign_bucket_size: 64
+  dual_sign_bucket_small: 0
+  lr_schedule: cosine
+  lr_min_ratio: 0.5
+  lr_schedule_total_steps: 1200
+  lr_warmup_steps: 0
+stop:
+  steps: 1200
+  collapse: 0.0
+eval:
+  num_prompts: 128
+  every_steps: 20
+log:
+  project: bodywash-06b
+  wandb_mode: disabled
+  dir: ./outputs
+  run_name: qwen3-06b-fp8-kv8-s64-bodywash
+  save_model: false
+  save_steps: ""
+run:
+  seed: 0
+  start_step: 0

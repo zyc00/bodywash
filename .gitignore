@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Lint caches
+.ruff_cache/
+.mypy_cache/
+
+# Experiment outputs, checkpoints, and caches
+outputs/
+runs/
+wandb/
+checkpoints/
+jax_cache/
+*.jsonl
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.bak

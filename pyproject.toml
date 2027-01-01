@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bodywash"
+version = "0.1.0"
+description = "BodyWash: Signed Cross-Gram Spectral Optimization for Conflicting Gradient Streams"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+torch = [
+    "torch>=2.3",
+]
+jax = [
+    "jax>=0.11.1",
+    "optax>=0.2.4",
+]
+rlvr = [
+    "jax>=0.11.1",
+    "optax>=0.2.4",
+    "tokamax==0.0.13",
+    "transformers>=4.49",
+    "jinja2",
+    "huggingface-hub",
+    "safetensors",
+    "datasets",
+    "verifiers<0.4",
+    "omegaconf",
+    "wandb",
+    "tqdm",
+]
+dev = [
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+include = ["bodywash*", "rlvr*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
